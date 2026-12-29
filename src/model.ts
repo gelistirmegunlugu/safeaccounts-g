@@ -39,6 +39,10 @@ export type Layer = {
   hidden?: boolean
   locked?: boolean
   children?: Layer[]
+  painted?: boolean
+  brushColor?: string
+  brushInk?: string
+  brushSize?: number
   color: string
   gradient?: string[]
   dir?: number
@@ -72,6 +76,7 @@ export type Layer = {
   seed?: number
 }
 export type Scene = {
+  theme?: number
   version: 1
   name: string
   w: number

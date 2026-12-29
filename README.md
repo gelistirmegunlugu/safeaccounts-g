@@ -55,3 +55,9 @@ Yerel çalışma klasöründe `npm run proof` üç özgün karşılaştırma dos
 | Metin ve logolar kapalı | `output/clean.png` |
 | Renk, oran, bant ve zemin örnekleri | `output/variants.png`, `output/small.png`, `output/square.png`, `output/portrait.png` |
 | Ölçümler ve editör | `output/measurements-chromium.json`, `output/measurements-webkit.json`, `output/studio-chromium.png`, `output/studio-webkit.png` |
+
+## Temalar ve metin fırçaları
+
+Hızlı düzenle paneli açılışta görünür. Sarı, Mercan, Buz, Lila ve Nane temaları zemin, desen, başlık, paket, şerit ve bant renklerini tek adımda değiştirir. Kilitli katmanlar korunur. Tüm tema değişikliğini tek geri alma ile kaldırabilirsiniz.
+
+Bir yazıyı seçip Özellikler içindeki Fırça efekti seçeneğini açın. Fırça yazıyla birlikte taşınır. Fırçanın rengini ve boyutunu değiştirebilirsiniz. YÜKSELT! için mevcut bağımsız fırça katmanı kullanılır. Diğer yazılarda efekti kapatınca fırçasız yazı rengi geri gelir. Tema ve efekt testi için geliştirme sunucusu açıkken `node tests/themes.mjs` çalıştırın.

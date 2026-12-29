@@ -169,6 +169,9 @@ export function layout(p: Scene) {
         n.w = id === 'unit' ? unitWidth : w - unitWidth * 1.2
         n.h = h * 0.6
       }
+      // Keep the painted edge clear of the emblem and the adjacent headline.
+      if (n.painted && id === 'levelText') n.s *= 0.9
+      if (n.painted && id === 'steamText') n.s *= 0.94
       const m = outer.multiply(transform(n.x, n.y, n.a, n.s))
       const item: Item = {
         source,

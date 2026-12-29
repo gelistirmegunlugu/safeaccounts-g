@@ -52,6 +52,7 @@ import { fonts, prepare } from './material'
 import { typography } from './type'
 import { askFile, readData, importImage } from './files'
 import { review } from './checks'
+import { applyTheme, themes } from './themes'
 const palette = ['#101014', '#da1625', '#154ddd', '#c9cdd6', '#7939cb', '#07896f']
 function Quantity() {
   const { p, patch, edit } = useStudio()
@@ -175,6 +176,35 @@ function Quick() {
   const notes = review(p, profile).filter((n) => n.level !== 'manual')
   return (
     <>
+      <section className="themeBox">
+        <div className="row">
+          <strong className="flex">İlan teması</strong>
+          <small>{themes[p.theme ?? 0]?.name}</small>
+        </div>
+        <div className="themeChoices">
+          {themes.map((t, i) => (
+            <button
+              key={t.name}
+              aria-pressed={(p.theme ?? 0) === i}
+              title={t.name}
+              aria-label={t.name + ' teması'}
+              onClick={() => edit((d) => applyTheme(d, i))}
+              style={{
+                background:
+                  'linear-gradient(125deg,' +
+                  t.base +
+                  ' 53%, ' +
+                  t.paint +
+                  ' 54% 73%, ' +
+                  t.body +
+                  ' 74%)',
+              }}
+            >
+              {(p.theme ?? 0) === i && <Tick />}
+            </button>
+          ))}
+        </div>
+      </section>
       <Quantity />
       {body && (
         <Section
@@ -302,6 +332,54 @@ const alignments: [Action, string, typeof Copy][] = [
   ['spaceX', 'Yatay dağıt', AlignHorizontalDistributeCenter],
   ['spaceY', 'Dikey dağıt', AlignVerticalDistributeCenter],
 ]
+function BrushOptions({ n }: { n: Layer }) {
+  const { p, change, pick } = useStudio()
+  const paint = n.id === 'raiseText' ? find(p, 'paint') : undefined
+  const enabled = paint ? !paint.hidden : !!n.painted
+  return (
+    <Section
+      title="Fırça efekti"
+      action={
+        <Check
+          title="Açık"
+          value={enabled}
+          on={(v) =>
+            paint
+              ? change(paint.id, { hidden: !v })
+              : change(n.id, { painted: v, brushColor: n.brushColor || themes[p.theme ?? 0].paint })
+          }
+        />
+      }
+    >
+      {enabled && (
+        <>
+          <Color
+            title="Fırça"
+            value={paint?.color || n.brushColor || themes[p.theme ?? 0].paint}
+            on={(v) =>
+              paint
+                ? change(paint.id, { color: v }, 'color')
+                : change(n.id, { brushColor: v }, 'brushColor')
+            }
+          />
+          {paint ? (
+            <button className="outline" onClick={() => pick([paint.id])}>
+              Fırça katmanını düzenle
+            </button>
+          ) : (
+            <Num
+              title="Boyut %"
+              value={n.brushSize ?? 100}
+              min={50}
+              max={200}
+              on={(v) => change(n.id, { brushSize: v }, 'brushSize')}
+            />
+          )}
+        </>
+      )}
+    </Section>
+  )
+}
 function Detail({ n }: { n: Layer }) {
   const { p, change, patch, edit, attempt, pick, dialog } = useStudio()
   const update = (ch: Partial<Layer>) => change(n.id, ch, Object.keys(ch)[0])
@@ -356,6 +434,7 @@ function Detail({ n }: { n: Layer }) {
     <>
       {n.kind === 'text' && (
         <>
+          <BrushOptions n={n} />
           {['amount', 'sets'].includes(n.id) && <Quantity />}
           <Section
             title="Tipografi"
@@ -384,7 +463,11 @@ function Detail({ n }: { n: Layer }) {
             <div className="sample" style={{ fontFamily: typography(p, n).font }}>
               {content(n, p) || 'İı Iİ ğĞ üÜ şŞ çÇ öÖ'}
             </div>
-            {color('Yazı')}
+            {n.painted ? (
+              <Color title="Yazı" value={n.brushInk || '#ffffff'} on={(v) => update({ brushInk: v })} />
+            ) : (
+              color('Yazı')
+            )}
             <div className="pair">
               {number('Boyut', 'size', 0, 3000, 1, typography(p, n).size)}
               {number('Kalınlık', 'weight', 0, 100, 1000)}

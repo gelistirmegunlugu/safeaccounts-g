@@ -1,5 +1,5 @@
 import steam from 'simple-icons/icons/steam.svg?raw'
-import { main, original, find, type Scene, type Layer } from './model'
+import { main, original, content, find, type Scene, type Layer } from './model'
 import {
   surface,
   material,
@@ -119,9 +119,23 @@ function drawOne(c: Ctx, p: Scene, item: Item, m: Layout, root: DOMMatrix) {
   coord(matrix)
   const base = find(original, n.origin || n.id)
   switch (kind) {
-    case 'text':
-      typography(p, n).draw(c)
+    case 'text': {
+      const t = typography(p, n)
+      if (n.painted && content(n, p).trim()) {
+        const size = (n.brushSize ?? 100) / 100
+        const bw = t.width * size * 1.15,
+          bh = t.height * size * 1.29
+        c.drawImage(
+          brush({ ...n, color: n.brushColor || main.headline.brushColor, seed: 170 }),
+          t.offset - bw / 2,
+          -bh / 2,
+          bw,
+          bh,
+        )
+        typography(p, { ...n, color: n.brushInk || '#ffffff' }).draw(c)
+      } else t.draw(c)
       break
+    }
     case 'background':
       if (n.pattern === 'gradient') c.fillStyle = gradient(c, w, h, n.dir || 0, n.gradient!)
       if (n.pattern === 'image' && n.image) {

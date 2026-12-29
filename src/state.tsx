@@ -72,7 +72,7 @@ export function useStudioState(start: Awaited<ReturnType<typeof boot>>) {
     [profile, changeProfile] = useState(start.profile)
   const [sel, select] = useState<string[]>([]),
     [modal, dialog] = useState<Modal>(''),
-    [drawer, open] = useState(''),
+    [drawer, open] = useState(window.innerWidth <= 940 ? 'right' : ''),
     [message, notify] = useState(''),
     [zoom, setZoom] = useState(0),
     [guides, setGuides] = useState(false),
