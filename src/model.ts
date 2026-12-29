@@ -76,6 +76,7 @@ export type Layer = {
   seed?: number
 }
 export type Scene = {
+  projectId?: string
   theme?: number
   version: 1
   name: string

@@ -2,6 +2,8 @@ import { createRoot } from 'react-dom/client'
 import {
   ChevronDown,
   CloudCheck,
+  FolderOpen,
+  LockKeyhole,
   Loader,
   Download,
   Undo2,
@@ -20,6 +22,8 @@ import { Layers as Tree } from './Layers'
 import { Canvas } from './Canvas'
 import { Dialogs } from './Dialogs'
 import '@fontsource-variable/inter/wght.css'
+import { Login } from './Login'
+import { saveProject } from './vault'
 import './style.css'
 function App({ start }: { start: Awaited<ReturnType<typeof boot>> }) {
   const value = useStudioState(start)
@@ -49,6 +53,21 @@ function App({ start }: { start: Awaited<ReturnType<typeof boot>> }) {
           <Redo2 />
         </Button>
         <div className="flex" />
+        <button aria-label="Projelerim" className="libraryButton" onClick={() => dialog('projects')}>
+          <FolderOpen />
+          <span>Projelerim</span>
+        </button>
+        <Button
+          label="Kilitle ve çık"
+          onClick={() =>
+            value.attempt(async () => {
+              await saveProject(p)
+              location.reload()
+            })
+          }
+        >
+          <LockKeyhole />
+        </Button>
         <label className="profile">
           {p.profile === 'itemsatis' ? <ShieldCheck /> : <LayoutGrid />}
           <select
@@ -104,9 +123,11 @@ function App({ start }: { start: Awaited<ReturnType<typeof boot>> }) {
   )
 }
 const root = createRoot(document.getElementById('root')!)
-boot()
-  .then((start) => root.render(<App start={start} />))
-  .catch((e) => {
-    console.error(e)
-    root.render(<p>Proje açılamadı. {e.message}</p>)
-  })
+root.render(
+  <Login
+    onEnter={async () => {
+      const start = await boot()
+      root.render(<App start={start} />)
+    }}
+  />,
+)

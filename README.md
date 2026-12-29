@@ -61,3 +61,11 @@ Yerel çalışma klasöründe `npm run proof` üç özgün karşılaştırma dos
 Hızlı düzenle paneli açılışta görünür. Sarı, Mercan, Buz, Lila ve Nane temaları zemin, desen, başlık, paket, şerit ve bant renklerini tek adımda değiştirir. Kilitli katmanlar korunur. Tüm tema değişikliğini tek geri alma ile kaldırabilirsiniz.
 
 Bir yazıyı seçip Özellikler içindeki Fırça efekti seçeneğini açın. Fırça yazıyla birlikte taşınır. Fırçanın rengini ve boyutunu değiştirebilirsiniz. YÜKSELT! için mevcut bağımsız fırça katmanı kullanılır. Diğer yazılarda efekti kapatınca fırçasız yazı rengi geri gelir. Tema ve efekt testi için geliştirme sunucusu açıkken `node tests/themes.mjs` çalıştırın.
+
+## Şifre ve son çalışmalar
+
+İlk girişte bu tarayıcı profili için en az sekiz karakterlik bir şifre belirleyin. Sonraki açılışlarda aynı şifreyle giriş yapın. Sağ üstteki kilit, açık projeyi kaydedip çalışma alanını kapatır. Projelerim ekranından yeni bir çalışma başlatabilir, mevcut projeyi kopyalayabilir veya son çalışmalar arasında adla arama yapabilirsiniz.
+
+GitHub Pages herkese açıktır. Her tarayıcı kendi yerel çalışma alanını oluşturur. Şifre bu yerel alandaki proje, şablon ve galeri verilerini korur. İlk kurulumda önceki sürümün aynı adreste tuttuğu kayıtlar da şifrelenir. Parola saklanmaz. Web Crypto ile PBKDF2-SHA-256 üzerinden türetilen anahtar ve AES-GCM kullanılır. Şifre kurtarma ve cihazlar arası eşitleme yoktur. İndirilen ZIP şifresizdir. Yedeğinizi güvenli yerde saklayın. Yerelden Pages’e geçmek için proje ZIP’ini indirip diğer adreste Proje aç ile içe aktarın.
+
+Çalışan geliştirme sunucusunda ek testler için `node tests/projects.mjs` ve `node tests/themes.mjs webkit` komutlarını kullanın.

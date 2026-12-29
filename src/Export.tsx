@@ -8,7 +8,7 @@ import { review } from './checks'
 import { fileStamp, saveBlob } from './files'
 import { ArrowUp, ArrowDown, Download, X, CheckCircle2, Plus } from 'lucide-react'
 import JSZip from 'jszip'
-import { get, set } from 'idb-keyval'
+import { get, set } from './vault'
 export function Preview({ p, width = 250 }: { p: Scene; width?: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {

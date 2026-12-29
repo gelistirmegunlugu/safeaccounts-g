@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { get, set } from 'idb-keyval'
+import { get, saveProject } from './vault'
 import {
   type Layer,
   type Scene,
@@ -24,6 +24,7 @@ export type Edit = (p: Scene) => void
 export type Modal =
   | 'mask'
   | 'project'
+  | 'projects'
   | 'resize'
   | 'return'
   | 'export'
@@ -64,6 +65,7 @@ export async function boot() {
     h: profile.image.recommended.height,
     format: profile.profiles.itemsatis.defaultFormat,
   }
+  p.projectId ??= uid()
   await prepare(p)
   return { p, profile }
 }
@@ -111,9 +113,9 @@ export function useStudioState(start: Awaited<ReturnType<typeof boot>>) {
   }, [message])
   useEffect(() => {
     setSaved(false)
-    const t = setTimeout(() => set('studio-v1', p).then(() => setSaved(true), showError), 320)
+    const t = setTimeout(() => saveProject(p).then(() => setSaved(true), showError), 320)
     function flush() {
-      void set('studio-v1', current.current)
+      void saveProject(current.current)
     }
     window.addEventListener('pagehide', flush)
     return () => {
@@ -121,6 +123,20 @@ export function useStudioState(start: Awaited<ReturnType<typeof boot>>) {
       window.removeEventListener('pagehide', flush)
     }
   }, [p])
+  function switchProject(d: Scene) {
+    void attempt(async () => {
+      await saveProject(current.current)
+      await prepare(d)
+      past.current = []
+      next.current = []
+      lastEdit.current.key = ''
+      display(d)
+      pick([])
+      dialog('')
+      open('')
+      setZoom(0)
+    })
+  }
   function display(d: Scene) {
     current.current = d
     render(d)
@@ -408,6 +424,7 @@ export function useStudioState(start: Awaited<ReturnType<typeof boot>>) {
     patch,
     change,
     undo,
+    switchProject,
     canUndo: !!past.current.length,
     canRedo: !!next.current.length,
     add,

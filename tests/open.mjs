@@ -1,4 +1,12 @@
 import { chromium, webkit } from 'playwright'
+export async function login(page) {
+  await page.locator('.login input[name=password]').waitFor()
+  await page.waitForSelector('.login button:enabled')
+  for (const f of await page.locator('.login input').all()) await f.fill('temporary-test-profile')
+  await page.locator('.login button').click()
+  await page.waitForSelector('.paper')
+  await page.waitForTimeout(400)
+}
 export async function open(engine = 'chromium', w = 1440, h = 900) {
   const browser = await (engine === 'webkit' ? webkit : chromium).launch()
   const page = await browser.newPage({ viewport: { width: w, height: h } })
@@ -8,6 +16,7 @@ export async function open(engine = 'chromium', w = 1440, h = 900) {
   })
   await page.goto('http://127.0.0.1:5178/')
   await page.waitForLoadState('networkidle')
+  await login(page)
   return { browser, page }
 }
 if (process.argv[1].endsWith('open.mjs')) {

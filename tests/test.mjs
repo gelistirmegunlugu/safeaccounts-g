@@ -1,4 +1,4 @@
-import { open } from './open.mjs'
+import { open, login } from './open.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import JSZip from 'jszip'
@@ -191,6 +191,7 @@ try {
   const content = () => page.locator('.paper>canvas').evaluate((e) => e.toDataURL())
   const beforeReload = await content()
   await page.reload()
+  await login(page)
   await page.waitForSelector('.paper')
   await wait(600)
   async function samePixels(a, b, stage) {
@@ -208,6 +209,7 @@ try {
   await samePixels(beforeReload, await content(), 'autosave')
   const empty = await browser.newPage({ viewport: { width: 1366, height: 820 } })
   await empty.goto('http://127.0.0.1:5178')
+  await login(empty)
   await empty.locator('.projectName').click()
   const [chooser] = await Promise.all([
     empty.waitForEvent('filechooser'),

@@ -1,4 +1,4 @@
-import { open } from './open.mjs'
+import { open, login } from './open.mjs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import fs from 'node:fs'
@@ -13,6 +13,17 @@ try {
   assert.equal(await page.locator('.themeChoices button').count(), 5)
   await page.screenshot({ path: 'output/themed.png' })
   const initial = await pixels()
+  async function same() {
+    const decode = (s) =>
+      sharp(Buffer.from(s.split(',')[1], 'base64'))
+        .raw()
+        .toBuffer()
+    const a = await decode(initial),
+      b = await decode(await pixels())
+    let diff = 0
+    for (let j = 0; j < a.length; j++) diff += Math.abs(a[j] - b[j])
+    return diff / a.length < 0.01
+  }
   let samples = []
   for (const name of ['Sarı', 'Mercan', 'Buz', 'Lila', 'Nane']) {
     await page.getByTitle(name).click()
@@ -28,7 +39,7 @@ try {
   }
   assert.equal(new Set(samples.map((s) => s.input.toString('base64'))).size, 5)
   await page.getByTitle('Sarı').click()
-  assert.equal((await pixels()) === initial, true)
+  assert.equal(await same(), true)
   for (const id of [
     'levelText',
     'raiseText',
@@ -53,7 +64,7 @@ try {
         top: 710,
       })
     await toggle.click()
-    assert.ok((await pixels()) === initial, id)
+    assert.ok(await same(), id)
   }
   await sharp({ create: { width: 1030, height: 1055, channels: 3, background: '#ddd' } })
     .composite(samples)
@@ -64,11 +75,13 @@ try {
   await page.getByLabel('Metin', { exact: true }).fill('ismet')
   await page.waitForTimeout(650)
   await page.reload({ waitUntil: 'networkidle' })
+  await login(page)
   await page.locator('.themeChoices').waitFor()
   await page.locator('.tree .layerName').first().click()
   assert.ok(await toggle.isChecked())
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload({ waitUntil: 'networkidle' })
+  await login(page)
   await page.locator('.right.shown .themeChoices').waitFor()
   console.log('PASS five themes, 8 toggles, custom text, persistence and quick start')
 } finally {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { get, set } from 'idb-keyval'
+import { get, set, newProject } from './vault'
+import { Projects } from './Projects'
 import {
   X,
   Image,
@@ -29,6 +30,7 @@ import { askFile, saveBlob, importProject, projectArchive, fileStamp } from './f
 const titles: Record<Modal, string> = {
   '': '',
   project: 'Proje',
+  projects: 'Projelerim',
   mask: 'Gövde maskesi',
   templates: 'Şablonlarım',
   resize: 'Tuval ölçüsü',
@@ -304,7 +306,7 @@ function Rules() {
   )
 }
 function Templates() {
-  const { attempt, commit, pick, dialog, p, notify } = useStudio()
+  const { attempt, switchProject, p, notify } = useStudio()
   const [list, put] = useState<Scene[]>([])
   useEffect(() => {
     get<Scene[]>('templates').then(async (l) => {
@@ -334,9 +336,7 @@ function Templates() {
           className="template"
           key={i}
           onClick={() => {
-            commit(v)
-            pick([])
-            dialog('')
+            switchProject(newProject(v, v.name))
           }}
         >
           <Preview p={v} width={120} />
@@ -348,7 +348,7 @@ function Templates() {
   )
 }
 export function Dialogs() {
-  const { modal, dialog, p, profile, attempt, pick, patch, commit, addShape, notify } = useStudio()
+  const { modal, dialog, p, profile, attempt, patch, switchProject, addShape, notify } = useStudio()
   const [size, choose] = useState('250')
   if (!modal) return null
   function back(copy: boolean) {
@@ -381,6 +381,7 @@ export function Dialogs() {
           </Button>
         </div>
         <div className="dialogBody">
+          {modal === 'projects' && <Projects />}
           {modal === 'project' && (
             <div className="projectList">
               <label>
@@ -403,14 +404,16 @@ export function Dialogs() {
                   attempt(async () => {
                     const v = await importProject(await askFile('.zip'))
                     await snapshot(p)
-                    commit(v)
-                    pick([])
-                    dialog('')
+                    switchProject(newProject(v, v.name))
                   })
                 }
               >
                 <FolderOpen />
                 Proje aç
+              </button>
+              <button onClick={() => dialog('projects')}>
+                <FolderOpen />
+                Projelerim ve son çalışmalar
               </button>
               <button onClick={() => dialog('templates')}>
                 <Bookmark />
@@ -420,9 +423,7 @@ export function Dialogs() {
                 onClick={() =>
                   attempt(async () => {
                     await snapshot(p)
-                    commit(structuredClone(original))
-                    pick([])
-                    dialog('')
+                    switchProject(newProject(original, original.name))
                     notify('Önceki tasarım Şablonlarım’a kaydedildi.')
                   })
                 }
