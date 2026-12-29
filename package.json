@@ -1,0 +1,44 @@
+{
+  "name": "safeaccounts-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "test": "node tests/test.mjs",
+    "test:all": "npm test && npm test -- webkit && node tests/interactions.mjs && node tests/variants.mjs",
+    "proof": "node tests/proof.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/archivo-black": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/big-shoulders-display": "^6.0.1",
+    "@fontsource/league-gothic": "^6.0.1",
+    "@fontsource/league-spartan": "^6.0.1",
+    "@fontsource/montserrat": "^6.0.1",
+    "@fontsource/oswald": "^6.0.1",
+    "@fontsource/roboto-condensed": "^6.0.1",
+    "@fontsource/saira-extra-condensed": "^6.0.1",
+    "idb-keyval": "^6.3.0",
+    "jszip": "^3.10.2",
+    "konva": "^10.14.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-konva": "^19.3.2",
+    "simple-icons": "^16.42.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

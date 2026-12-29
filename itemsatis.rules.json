@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "itemsatis-steam-boost",
+  "checkedOn": "2026-12-29",
+  "timeZone": "Europe/Istanbul",
+  "scope": {
+    "site": "İtemSatış",
+    "selection": ["Platformlar", "Steam", "Boost"],
+    "deliveryTypesChecked": ["Manuel Teslimat", "Stoklu Ürün"],
+    "method": "Üye oturumundaki ilan ekleme ekranı ve Steam kategori kuralları okundu. Dosya yüklenmedi.",
+    "form": "https://www.itemsatis.com/ilan-ekle.html"
+  },
+  "image": {
+    "recommended": {"width":1110, "height":750, "required":false},
+    "formatsShown": ["image/jpeg", "image/png"],
+    "maxImagesPerListing": 10,
+    "minWidth": null, "minHeight": null, "maxWidth": null, "maxHeight": null,
+    "maxBytes": null, "requiredAspectRatio": null, "maxTextPercent": null, "requiredMarginPx": null
+  },
+  "listingOnly": {"titleCounter":48, "descriptionCounter":4000, "applyCountersToArtwork":false},
+  "profiles": {
+    "itemsatis": {"defaultSize":[1110,750],"defaultFormat":"image/jpeg","lockAspectInitially":true,"allowResize":true,"checkListing":true},
+    "free": {"defaultSize":null,"lockAspectInitially":false,"checkListing":false,"preserveScene":true}
+  },
+  "checks": [
+    {"id":"format","level":"listingError","scope":"listingBundle","source":"form","message":"İlan için JPG veya PNG seç."},
+    {"id":"count","level":"listingError","scope":"listingBundle","source":"form","message":"Tek ilan için en fazla 10 görsel seç. Diğer tasarımlar projende kalır."},
+    {"id":"dimensions","level":"advice","source":"form","message":"Önerilen ölçü 1110 × 750 px. Bu ölçüye bir kopya uyarlayabilirsin."},
+    {"id":"amountMismatch","level":"review","source":"steam","message":"Kapaktaki XP ve set adedini satılan ürünle karşılaştır."},
+    {"id":"deliveryMismatch","level":"review","source":"steam","message":"Otomatik teslimat ifadesi seçili teslimat biçimi ve gerçek hizmetle uyumlu mu?"},
+    {"id":"contactOrRedirect","level":"review","source":"terms","clauses":["2.11","2.20"],"message":"Kişisel iletişim bilgisi veya platform dışı yönlendirme ihtimalini incele."},
+    {"id":"misleadingTitle","level":"review","source":"restricted","message":"İlan başlığındaki hız veya sonuç vaadini doğrula. Görsel ve açıklamada da aynı hizmeti anlat."},
+    {"id":"rights","level":"manual","source":"terms","clauses":["2.5","2.17"],"message":"Metin, görsel ve logo kullanım haklarını, ürünle ilişkisini ve uygunluğunu kontrol et."},
+    {"id":"duplicate","level":"manual","source":"terms","clauses":["2.10"],"message":"Aynı ürünü ikinci kez listeleme. Alternatif tasarımları yerel olarak saklayabilirsin."}
+  ],
+  "sources": {
+    "form":"https://www.itemsatis.com/ilan-ekle.html",
+    "formGuide":"https://www.itemsatis.com/sss/nasil-satis-yapabilirim-nasil-ilan-olusturabilirim",
+    "formGuideImage":"https://cdn.itemsatis.com/uploads/images/ilan-olusturma-sayfasi-6b0eaeee4f52d307314919.jpeg",
+    "terms":"https://www.itemsatis.com/sozlesme/ilan-verme-kurallari.html",
+    "membership":"https://www.itemsatis.com/sozlesme/uyelik-sozlesmesi.html",
+    "steam":"https://www.itemsatis.com/steam/steam-level-boost-10-set-1000-xp-1068417.html",
+    "restricted":"https://www.itemsatis.com/sss/satisina-izin-verilmeyen-ilanlar",
+    "seo":"https://www.itemsatis.com/sss/saticilar-icin-seo-rehberi"
+  }
+}

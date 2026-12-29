@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1000,
+    "height": 640,
+    "bandHeight": 91,
+    "bandDock": "bottom",
+    "unit": "px"
+  },
+  "background": {
+    "color": "#FFDD00",
+    "halftone": "#F06400",
+    "halftoneCenter": [
+      760,
+      260
+    ],
+    "halftoneOpacity": 0.59
+  },
+  "contentBoxesXYWH": {
+    "steamIcon": [
+      60,
+      40,
+      130,
+      130
+    ],
+    "steamText": [
+      203,
+      64,
+      328,
+      90
+    ],
+    "levelText": [
+      33,
+      176,
+      522,
+      160
+    ],
+    "brushBounds": [
+      14,
+      330,
+      562,
+      208
+    ],
+    "raiseTextBounds": [
+      52,
+      366,
+      491,
+      137
+    ],
+    "setText": [
+      31,
+      561,
+      312,
+      60
+    ],
+    "separator": [
+      369,
+      561,
+      4,
+      63
+    ],
+    "bolt": [
+      397,
+      562,
+      39,
+      60
+    ],
+    "deliveryText": [
+      451,
+      561,
+      522,
+      60
+    ]
+  },
+  "headline": {
+    "top": "STEAM",
+    "middle": "SEVİYENİ",
+    "middleAngleDeg": -2,
+    "bottom": "YÜKSELT!",
+    "brushAngleDeg": -5.05,
+    "brushColor": "#D60908",
+    "outline": "#080808",
+    "light": "#FFFFFF"
+  },
+  "productGroup": {
+    "pivotInCanvas": [
+      760,
+      326
+    ],
+    "pivotInFoil": [
+      565,
+      696
+    ],
+    "clockwiseDegrees": 10.5,
+    "scale": 0.296,
+    "foil": {
+      "asset": "assets/foil.png",
+      "size": [
+        1130,
+        1392
+      ],
+      "bodyMaskPath": "M 82 270 Q 123 246 222 250 C 390 260 430 241 555 251 C 690 260 824 249 946 270 Q 1010 277 1051 301 L 1053 1240 Q 540 1249 78 1240 Z",
+      "featherPx": 3
+    },
+    "cards": {
+      "asset": "assets/card.png",
+      "size": [
+        1060,
+        1484
+      ],
+      "interiorRoundedRectXYWHR": [
+        102,
+        104,
+        855,
+        1284,
+        55
+      ],
+      "backToFront": [
+        {
+          "id": "gold",
+          "center": [
+            413,
+            122
+          ],
+          "width": 616,
+          "angleDeg": -20,
+          "tint": "#F7AC16"
+        },
+        {
+          "id": "red",
+          "center": [
+            721,
+            110
+          ],
+          "width": 616,
+          "angleDeg": 13,
+          "tint": "#D20610"
+        },
+        {
+          "id": "black",
+          "center": [
+            550,
+            62
+          ],
+          "width": 630,
+          "angleDeg": 0,
+          "tint": null
+        }
+      ],
+      "logoCenterOnFrontCard": [
+        530,
+        486
+      ],
+      "logoDiameter": 710
+    },
+    "graphics": [
+      {
+        "id": "upper-left",
+        "path": "M86 424 Q192 292 348 243 L486 244 Q219 325 86 482 Z M87 510 Q133 456 189 434 Q132 473 87 526 Z"
+      },
+      {
+        "id": "lower-left",
+        "path": "M80 997 Q181 858 332 778 Q168 841 82 928 Z M101 1024 L317 847 Q177 918 101 1004 Z"
+      },
+      {
+        "id": "lower-right",
+        "path": "M1049 712 Q923 796 759 972 Q932 847 1049 800 Z M1049 915 Q914 921 595 1166 L405 1166 Q874 906 1049 840 Z"
+      }
+    ],
+    "stripeGradient": [
+      "#845000",
+      "#ffcb00",
+      "#fff585",
+      "#ffcf00",
+      "#b86e00",
+      "#ffed30",
+      "#fff276",
+      "#d59000"
+    ],
+    "amount": {
+      "raw": 55000,
+      "format": "shortExact",
+      "color": "#FFDF00",
+      "boxXYWH": [
+        162,
+        382,
+        806,
+        342
+      ],
+      "angleDeg": -10.5
+    },
+    "unit": {
+      "text": "XP",
+      "color": "#FFFFFF",
+      "boxXYWH": [
+        294,
+        745,
+        542,
+        295
+      ],
+      "angleDeg": -10.5
+    },
+    "glintsXYRadius": [
+      [
+        860,
+        267,
+        154
+      ],
+      [
+        761,
+        1034,
+        175
+      ]
+    ]
+  },
+  "defaults": {
+    "xpPerSet": 100,
+    "autoSets": true,
+    "deliveryLabel": "7/24 OTOMATİK TESLİMAT"
+  },
+  "sizes": [
+    [
+      1000,
+      640
+    ],
+    [
+      1000,
+      527
+    ],
+    [
+      1000,
+      747
+    ],
+    [
+      950,
+      710
+    ]
+  ]
+}

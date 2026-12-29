@@ -1,0 +1,10 @@
+node_modules/
+dist/
+output/
+references/
+.DS_Store
+.env*
+*.safe.zip
+CODEX.md
+KURALLAR.md
+.pages/
